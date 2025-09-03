@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JPG to PNG Converter - Free Online Image Converter</title>
+    <meta name="description" content="Convert JPG images to PNG format online for free. Support transparency, high quality conversion, and batch processing. No registration required.">
+    <meta name="keywords" content="jpg to png, jpeg to png, image converter, transparency, online converter">
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+    
+    <!-- Google AdSense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4245075848881391" crossorigin="anonymous"></script>
+</head>
+<body>
+    <!-- Header will be loaded here -->
+    <div id="header-placeholder"></div>
+
+    <!-- Tool Container -->
+    <div class="tool-container">
+        <div class="container">
+            <!-- Tool Header -->
+            <div class="tool-header">
+                <h1><i class="fas fa-file-image text-primary me-3"></i>JPG to PNG Converter</h1>
+                <p>Convert your JPG/JPEG images to PNG format with transparency support. High-quality conversion with no file size limits.</p>
+            </div>
+
+            <!-- Ad Section - Top -->
+            <div class="ad-section py-3 mb-4">
+                <div class="row justify-content-center">
+                    <div class="col-12 text-center">
+                        <ins class="adsbygoogle"
+                             style="display:block"
+                             data-ad-client="ca-pub-4245075848881391"
+                             data-ad-slot="2600360257"
+                             data-ad-format="auto"
+                             data-full-width-responsive="true"></ins>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <!-- Upload Area -->
+                    <div class="upload-area" id="uploadArea">
+                        <div class="upload-icon">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                        </div>
+                        <h4>Drop your JPG files here</h4>
+                        <p class="text-muted">or click to browse files</p>
+                        <input type="file" id="fileInput" accept="image/jpeg,image/jpg" multiple style="display: none;">
+                        <button class="btn btn-primary btn-lg" onclick="document.getElementById('fileInput').click()">
+                            <i class="fas fa-folder-open me-2"></i>Choose Files
+                        </button>
+                        <p class="mt-3 text-muted small">
+                            <i class="fas fa-info-circle me-1"></i>
+                            Supports JPG, JPEG files up to 10MB each
+                        </p>
+                    </div>
+
+                    <!-- File Info -->
+                    <div id="fileInfo" class="file-info" style="display: none;">
+                        <div class="row align-items-center">
+                            <div class="col-md-8">
+                                <h6 class="mb-1" id="fileName"></h6>
+                                <small class="text-muted" id="fileSize"></small>
+                            </div>
+                            <div class="col-md-4 text-md-end">
+                                <button class="btn btn-outline-danger btn-sm" id="removeFile">
+                                    <i class="fas fa-times me-1"></i>Remove
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Conversion Options -->
+                    <div class="card mt-4" id="conversionOptions" style="display: none;">
+                        <div class="card-header">
+                            <h5 class="mb-0"><i class="fas fa-cogs me-2"></i>Conversion Options</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <label class="form-label">Quality</label>
+                                    <select class="form-select" id="qualitySelect">
+                                        <option value="1.0">Maximum (100%)</option>
+                                        <option value="0.9" selected>High (90%)</option>
+                                        <option value="0.8">Good (80%)</option>
+                                        <option value="0.7">Medium (70%)</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Background</label>
+                                    <select class="form-select" id="backgroundSelect">
+                                        <option value="transparent" selected>Transparent</option>
+                                        <option value="white">White</option>
+                                        <option value="black">Black</option>
+                                        <option value="custom">Custom Color</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="row mt-3" id="customColorRow" style="display: none;">
+                                <div class="col-md-6">
+                                    <label class="form-label">Custom Background Color</label>
+                                    <input type="color" class="form-control form-control-color" id="customColor" value="#ffffff">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Convert Button -->
+                    <div class="text-center mt-4" id="convertButton" style="display: none;">
+                        <button class="btn btn-success btn-lg" id="convertBtn">
+                            <i class="fas fa-magic me-2"></i>Convert to PNG
+                        </button>
+                    </div>
+
+                    <!-- Progress -->
+                    <div class="progress-container" id="progressContainer" style="display: none;">
+                        <div class="progress">
+                            <div class="progress-bar progress-bar-striped progress-bar-animated" 
+                                 role="progressbar" style="width: 0%"></div>
+                        </div>
+                        <p class="text-center mt-2" id="progressText">Converting...</p>
+                    </div>
+
+                    <!-- Results -->
+                    <div id="results" style="display: none;"></div>
+                </div>
+            </div>
+
+            <!-- Ad Section - Middle -->
+            <div class="ad-section py-3 my-4">
+                <div class="row justify-content-center">
+                    <div class="col-12 text-center">
+                        <ins class="adsbygoogle"
+                             style="display:block"
+                             data-ad-client="ca-pub-4245075848881391"
+                             data-ad-slot="2600360257"
+                             data-ad-format="auto"
+                             data-full-width-responsive="true"></ins>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Features Section -->
+            <div class="row mt-5">
+                <div class="col-12">
+                    <h3 class="text-center mb-4">Why Choose Our JPG to PNG Converter?</h3>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="text-center">
+                        <div class="feature-icon mb-3">
+                            <i class="fas fa-shield-alt fa-3x text-primary"></i>
+                        </div>
+                        <h5>100% Secure</h5>
+                        <p class="text-muted">Your files are processed locally in your browser. We don't store or access your images.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="text-center">
+                        <div class="feature-icon mb-3">
+                            <i class="fas fa-bolt fa-3x text-success"></i>
+                        </div>
+                        <h5>Fast Conversion</h5>
+                        <p class="text-muted">Convert your images in seconds with our optimized conversion engine.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="text-center">
+                        <div class="feature-icon mb-3">
+                            <i class="fas fa-palette fa-3x text-info"></i>
+                        </div>
+                        <h5>Transparency Support</h5>
+                        <p class="text-muted">Add transparent backgrounds or custom colors to your PNG images.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer will be loaded here -->
+    <div id="footer-placeholder"></div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="script.js"></script>
+    <!-- Tool-specific JS -->
+    <script src="tools/jpg-to-png.js"></script>
+    
+    <!-- Initialize AdSense -->
+    <script>
+        (adsbygoogle = window.adsbygoogle || []).push({});
+    </script>
+</body>
+</html>

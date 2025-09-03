@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Cropper - Free Online Image Cropping Tool</title>
+    <meta name="description" content="Crop images online for free. Resize, crop to specific dimensions, and adjust aspect ratios. No registration required.">
+    <meta name="keywords" content="image cropper, crop images, resize images, aspect ratio, online cropper">
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+    
+    <!-- Google AdSense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4245075848881391" crossorigin="anonymous"></script>
+</head>
+<body>
+    <!-- Header will be loaded here -->
+    <div id="header-placeholder"></div>
+
+    <!-- Tool Container -->
+    <div class="tool-container">
+        <div class="container">
+            <!-- Tool Header -->
+            <div class="tool-header">
+                <h1><i class="fas fa-crop text-warning me-3"></i>Image Cropper</h1>
+                <p>Crop and resize your images to perfect dimensions. Choose from preset aspect ratios or set custom dimensions.</p>
+            </div>
+
+            <!-- Ad Section - Top -->
+            <div class="ad-section py-3 mb-4">
+                <div class="row justify-content-center">
+                    <div class="col-12 text-center">
+                        <ins class="adsbygoogle"
+                             style="display:block"
+                             data-ad-client="ca-pub-4245075848881391"
+                             data-ad-slot="2600360257"
+                             data-ad-format="auto"
+                             data-full-width-responsive="true"></ins>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <!-- Upload Area -->
+                    <div class="upload-area" id="uploadArea">
+                        <div class="upload-icon">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                        </div>
+                        <h4>Drop your image here</h4>
+                        <p class="text-muted">or click to browse files</p>
+                        <input type="file" id="fileInput" accept="image/*" style="display: none;">
+                        <button class="btn btn-warning btn-lg" onclick="document.getElementById('fileInput').click()">
+                            <i class="fas fa-folder-open me-2"></i>Choose Image
+                        </button>
+                        <p class="mt-3 text-muted small">
+                            <i class="fas fa-info-circle me-1"></i>
+                            Supports JPG, PNG, WebP, GIF files up to 10MB
+                        </p>
+                    </div>
+
+                    <!-- File Info -->
+                    <div id="fileInfo" class="file-info" style="display: none;">
+                        <div class="row align-items-center">
+                            <div class="col-md-8">
+                                <h6 class="mb-1" id="fileName"></h6>
+                                <small class="text-muted" id="fileSize"></small>
+                            </div>
+                            <div class="col-md-4 text-md-end">
+                                <button class="btn btn-outline-danger btn-sm" id="removeFile">
+                                    <i class="fas fa-times me-1"></i>Remove
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Cropping Interface -->
+                    <div id="croppingInterface" style="display: none;">
+                        <div class="card mt-4">
+                            <div class="card-header">
+                                <h5 class="mb-0"><i class="fas fa-crop me-2"></i>Crop Your Image</h5>
+                            </div>
+                            <div class="card-body">
+                                <!-- Aspect Ratio Selection -->
+                                <div class="row mb-4">
+                                    <div class="col-12">
+                                        <label class="form-label">Aspect Ratio</label>
+                                        <div class="btn-group w-100" role="group">
+                                            <input type="radio" class="btn-check" name="aspectRatio" id="free" value="free" checked>
+                                            <label class="btn btn-outline-primary" for="free">Free</label>
+                                            
+                                            <input type="radio" class="btn-check" name="aspectRatio" id="square" value="1:1">
+                                            <label class="btn btn-outline-primary" for="square">1:1</label>
+                                            
+                                            <input type="radio" class="btn-check" name="aspectRatio" id="landscape" value="16:9">
+                                            <label class="btn btn-outline-primary" for="landscape">16:9</label>
+                                            
+                                            <input type="radio" class="btn-check" name="aspectRatio" id="portrait" value="9:16">
+                                            <label class="btn btn-outline-primary" for="portrait">9:16</label>
+                                            
+                                            <input type="radio" class="btn-check" name="aspectRatio" id="custom" value="custom">
+                                            <label class="btn btn-outline-primary" for="custom">Custom</label>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Custom Aspect Ratio -->
+                                <div class="row mb-4" id="customRatioRow" style="display: none;">
+                                    <div class="col-md-6">
+                                        <label class="form-label">Width</label>
+                                        <input type="number" class="form-control" id="customWidth" placeholder="Width" min="1">
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">Height</label>
+                                        <input type="number" class="form-control" id="customHeight" placeholder="Height" min="1">
+                                    </div>
+                                </div>
+
+                                <!-- Image Canvas -->
+                                <div class="text-center mb-4">
+                                    <div class="crop-container">
+                                        <canvas id="cropCanvas" class="border"></canvas>
+                                    </div>
+                                </div>
+
+                                <!-- Crop Controls -->
+                                <div class="row mb-4">
+                                    <div class="col-md-6">
+                                        <label class="form-label">Crop Width</label>
+                                        <input type="range" class="form-range" id="cropWidth" min="50" max="800" value="400">
+                                        <div class="d-flex justify-content-between">
+                                            <small>50px</small>
+                                            <small id="cropWidthValue">400px</small>
+                                            <small>800px</small>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">Crop Height</label>
+                                        <input type="range" class="form-range" id="cropHeight" min="50" max="600" value="300">
+                                        <div class="d-flex justify-content-between">
+                                            <small>50px</small>
+                                            <small id="cropHeightValue">300px</small>
+                                            <small>600px</small>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Position Controls -->
+                                <div class="row mb-4">
+                                    <div class="col-md-6">
+                                        <label class="form-label">X Position</label>
+                                        <input type="range" class="form-range" id="cropX" min="0" max="400" value="0">
+                                        <div class="d-flex justify-content-between">
+                                            <small>0</small>
+                                            <small id="cropXValue">0</small>
+                                            <small id="maxX">400</small>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">Y Position</label>
+                                        <input type="range" class="form-range" id="cropY" min="0" max="300" value="0">
+                                        <div class="d-flex justify-content-between">
+                                            <small>0</small>
+                                            <small id="cropYValue">0</small>
+                                            <small id="maxY">300</small>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Action Buttons -->
+                                <div class="text-center">
+                                    <button class="btn btn-warning btn-lg me-3" id="cropBtn">
+                                        <i class="fas fa-crop me-2"></i>Crop Image
+                                    </button>
+                                    <button class="btn btn-outline-secondary" id="resetBtn">
+                                        <i class="fas fa-undo me-2"></i>Reset
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Results -->
+                    <div id="results" style="display: none;"></div>
+                </div>
+            </div>
+
+            <!-- Ad Section - Middle -->
+            <div class="ad-section py-3 my-4">
+                <div class="row justify-content-center">
+                    <div class="col-12 text-center">
+                        <ins class="adsbygoogle"
+                             style="display:block"
+                             data-ad-client="ca-pub-4245075848881391"
+                             data-ad-slot="2600360257"
+                             data-ad-format="auto"
+                             data-full-width-responsive="true"></ins>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Features Section -->
+            <div class="row mt-5">
+                <div class="col-12">
+                    <h3 class="text-center mb-4">Perfect Cropping Features</h3>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="text-center">
+                        <div class="feature-icon mb-3">
+                            <i class="fas fa-expand-arrows-alt fa-3x text-warning"></i>
+                        </div>
+                        <h5>Flexible Cropping</h5>
+                        <p class="text-muted">Crop to any size or use preset aspect ratios for social media and web use.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="text-center">
+                        <div class="feature-icon mb-3">
+                            <i class="fas fa-mouse-pointer fa-3x text-primary"></i>
+                        </div>
+                        <h5>Easy Controls</h5>
+                        <p class="text-muted">Intuitive sliders and visual feedback make cropping simple and precise.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="text-center">
+                        <div class="feature-icon mb-3">
+                            <i class="fas fa-download fa-3x text-success"></i>
+                        </div>
+                        <h5>Instant Download</h5>
+                        <p class="text-muted">Get your cropped image instantly in high quality with no watermarks.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Aspect Ratio Guide -->
+            <div class="row mt-5">
+                <div class="col-12">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="mb-0"><i class="fas fa-info-circle me-2"></i>Common Aspect Ratios</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-3 col-6 mb-3">
+                                    <div class="text-center">
+                                        <div class="aspect-ratio-preview mb-2" style="width: 60px; height: 60px; background: #007bff; margin: 0 auto;"></div>
+                                        <h6>1:1 (Square)</h6>
+                                        <small class="text-muted">Instagram posts</small>
+                                    </div>
+                                </div>
+                                <div class="col-md-3 col-6 mb-3">
+                                    <div class="text-center">
+                                        <div class="aspect-ratio-preview mb-2" style="width: 80px; height: 45px; background: #28a745; margin: 0 auto;"></div>
+                                        <h6>16:9 (Landscape)</h6>
+                                        <small class="text-muted">YouTube, TV</small>
+                                    </div>
+                                </div>
+                                <div class="col-md-3 col-6 mb-3">
+                                    <div class="text-center">
+                                        <div class="aspect-ratio-preview mb-2" style="width: 45px; height: 80px; background: #ffc107; margin: 0 auto;"></div>
+                                        <h6>9:16 (Portrait)</h6>
+                                        <small class="text-muted">Instagram stories</small>
+                                    </div>
+                                </div>
+                                <div class="col-md-3 col-6 mb-3">
+                                    <div class="text-center">
+                                        <div class="aspect-ratio-preview mb-2" style="width: 70px; height: 50px; background: #dc3545; margin: 0 auto;"></div>
+                                        <h6>4:3 (Standard)</h6>
+                                        <small class="text-muted">Traditional photos</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer will be loaded here -->
+    <div id="footer-placeholder"></div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="script.js"></script>
+    <!-- Tool-specific JS -->
+    <script src="tools/image-cropper.js"></script>
+    
+    <!-- Initialize AdSense -->
+    <script>
+        (adsbygoogle = window.adsbygoogle || []).push({});
+    </script>
+</body>
+</html>

@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SVG to PNG Converter - Free Online SVG Converter</title>
+    <meta name="description" content="Convert SVG vector graphics to PNG raster images online for free. High-quality conversion with customizable dimensions. No registration required.">
+    <meta name="keywords" content="svg to png, svg converter, vector to raster, svg to image, online converter">
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+    
+    <!-- Google AdSense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4245075848881391" crossorigin="anonymous"></script>
+</head>
+<body>
+    <!-- Header will be loaded here -->
+    <div id="header-placeholder"></div>
+
+    <!-- Tool Container -->
+    <div class="tool-container">
+        <div class="container">
+            <!-- Tool Header -->
+            <div class="tool-header">
+                <h1><i class="fas fa-vector-square text-danger me-3"></i>SVG to PNG Converter</h1>
+                <p>Convert SVG vector graphics to PNG raster images. Perfect for creating high-quality images from scalable vector graphics.</p>
+            </div>
+
+            <!-- Ad Section - Top -->
+            <div class="ad-section py-3 mb-4">
+                <div class="row justify-content-center">
+                    <div class="col-12 text-center">
+                        <ins class="adsbygoogle"
+                             style="display:block"
+                             data-ad-client="ca-pub-4245075848881391"
+                             data-ad-slot="2600360257"
+                             data-ad-format="auto"
+                             data-full-width-responsive="true"></ins>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <!-- Upload Area -->
+                    <div class="upload-area" id="uploadArea">
+                        <div class="upload-icon">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                        </div>
+                        <h4>Drop your SVG files here</h4>
+                        <p class="text-muted">or click to browse files</p>
+                        <input type="file" id="fileInput" accept="image/svg+xml,.svg" multiple style="display: none;">
+                        <button class="btn btn-danger btn-lg" onclick="document.getElementById('fileInput').click()">
+                            <i class="fas fa-folder-open me-2"></i>Choose Files
+                        </button>
+                        <p class="mt-3 text-muted small">
+                            <i class="fas fa-info-circle me-1"></i>
+                            Supports SVG files up to 10MB each
+                        </p>
+                    </div>
+
+                    <!-- File Info -->
+                    <div id="fileInfo" class="file-info" style="display: none;">
+                        <div class="row align-items-center">
+                            <div class="col-md-8">
+                                <h6 class="mb-1" id="fileName"></h6>
+                                <small class="text-muted" id="fileSize"></small>
+                            </div>
+                            <div class="col-md-4 text-md-end">
+                                <button class="btn btn-outline-danger btn-sm" id="removeFile">
+                                    <i class="fas fa-times me-1"></i>Remove
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Conversion Options -->
+                    <div class="card mt-4" id="conversionOptions" style="display: none;">
+                        <div class="card-header">
+                            <h5 class="mb-0"><i class="fas fa-cogs me-2"></i>Conversion Options</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <label class="form-label">Output Width (px)</label>
+                                    <input type="number" class="form-control" id="outputWidth" value="800" min="100" max="4000">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Output Height (px)</label>
+                                    <input type="number" class="form-control" id="outputHeight" value="600" min="100" max="4000">
+                                </div>
+                            </div>
+                            <div class="row mt-3">
+                                <div class="col-md-6">
+                                    <label class="form-label">Quality</label>
+                                    <select class="form-select" id="qualitySelect">
+                                        <option value="1.0">Maximum (100%)</option>
+                                        <option value="0.9" selected>High (90%)</option>
+                                        <option value="0.8">Good (80%)</option>
+                                        <option value="0.7">Medium (70%)</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Background</label>
+                                    <select class="form-select" id="backgroundSelect">
+                                        <option value="transparent" selected>Transparent</option>
+                                        <option value="white">White</option>
+                                        <option value="black">Black</option>
+                                        <option value="custom">Custom Color</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="row mt-3" id="customColorRow" style="display: none;">
+                                <div class="col-md-6">
+                                    <label class="form-label">Custom Background Color</label>
+                                    <input type="color" class="form-control form-control-color" id="customColor" value="#ffffff">
+                                </div>
+                            </div>
+                            <div class="form-check mt-3">
+                                <input class="form-check-input" type="checkbox" id="maintainAspectRatio" checked>
+                                <label class="form-check-label" for="maintainAspectRatio">
+                                    Maintain aspect ratio
+                                </label>
+                            </div>
+                            <div class="alert alert-info mt-3">
+                                <i class="fas fa-info-circle me-2"></i>
+                                <strong>Tip:</strong> Higher resolution settings will produce larger files but better quality. SVG files are scalable, so you can create high-resolution PNG images.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Convert Button -->
+                    <div class="text-center mt-4" id="convertButton" style="display: none;">
+                        <button class="btn btn-danger btn-lg" id="convertBtn">
+                            <i class="fas fa-magic me-2"></i>Convert to PNG
+                        </button>
+                    </div>
+
+                    <!-- Progress -->
+                    <div class="progress-container" id="progressContainer" style="display: none;">
+                        <div class="progress">
+                            <div class="progress-bar progress-bar-striped progress-bar-animated" 
+                                 role="progressbar" style="width: 0%"></div>
+                        </div>
+                        <p class="text-center mt-2" id="progressText">Converting...</p>
+                    </div>
+
+                    <!-- Results -->
+                    <div id="results" style="display: none;"></div>
+                </div>
+            </div>
+
+            <!-- Ad Section - Middle -->
+            <div class="ad-section py-3 my-4">
+                <div class="row justify-content-center">
+                    <div class="col-12 text-center">
+                        <ins class="adsbygoogle"
+                             style="display:block"
+                             data-ad-client="ca-pub-4245075848881391"
+                             data-ad-slot="2600360257"
+                             data-ad-format="auto"
+                             data-full-width-responsive="true"></ins>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Features Section -->
+            <div class="row mt-5">
+                <div class="col-12">
+                    <h3 class="text-center mb-4">Why Convert SVG to PNG?</h3>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="text-center">
+                        <div class="feature-icon mb-3">
+                            <i class="fas fa-expand-arrows-alt fa-3x text-danger"></i>
+                        </div>
+                        <h5>High Resolution</h5>
+                        <p class="text-muted">Create high-resolution PNG images from scalable SVG graphics at any size.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="text-center">
+                        <div class="feature-icon mb-3">
+                            <i class="fas fa-share-alt fa-3x text-primary"></i>
+                        </div>
+                        <h5>Universal Compatibility</h5>
+                        <p class="text-muted">PNG format works everywhere - social media, websites, and all devices.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="text-center">
+                        <div class="feature-icon mb-3">
+                            <i class="fas fa-print fa-3x text-success"></i>
+                        </div>
+                        <h5>Print Ready</h5>
+                        <p class="text-muted">Create print-ready images with precise dimensions and high quality.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SVG vs PNG Comparison -->
+            <div class="row mt-5">
+                <div class="col-12">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="mb-0"><i class="fas fa-balance-scale me-2"></i>SVG vs PNG Comparison</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <h6><i class="fas fa-vector-square me-2"></i>SVG Format</h6>
+                                    <ul class="text-muted">
+                                        <li>Vector-based graphics (scalable)</li>
+                                        <li>Small file sizes</li>
+                                        <li>Perfect for logos and icons</li>
+                                        <li>Limited browser support in some cases</li>
+                                        <li>Not suitable for complex photos</li>
+                                    </ul>
+                                </div>
+                                <div class="col-md-6">
+                                    <h6><i class="fas fa-image me-2"></i>PNG Format</h6>
+                                    <ul class="text-muted">
+                                        <li>Raster-based graphics (pixel-based)</li>
+                                        <li>Universal compatibility</li>
+                                        <li>Supports transparency</li>
+                                        <li>Perfect for web and print</li>
+                                        <li>Larger file sizes at high resolution</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer will be loaded here -->
+    <div id="footer-placeholder"></div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="script.js"></script>
+    <!-- Tool-specific JS -->
+    <script src="tools/svg-to-png.js"></script>
+    
+    <!-- Initialize AdSense -->
+    <script>
+        (adsbygoogle = window.adsbygoogle || []).push({});
+    </script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Image Upscale - Enlarge Images Online</title>
+	<meta name="description" content="Upscale and enlarge images online using high-quality resampling. 2x/4x scale options.">
+	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+	<link rel="stylesheet" href="styles.css">
+	<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4245075848881391" crossorigin="anonymous"></script>
+</head>
+<body>
+	<div id="header-placeholder"></div>
+	<div class="tool-container"><div class="container">
+		<div class="tool-header"><h1><i class="fas fa-search-plus text-success me-3"></i>Image Upscale</h1><p>Upscale images by 2x or 4x using high-quality browser resampling.</p></div>
+		<div class="row"><div class="col-lg-8 mx-auto">
+			<div class="upload-area" id="uploadArea"><div class="upload-icon"><i class="fas fa-cloud-upload-alt"></i></div><h4>Drop your image here</h4><p class="text-muted">or click to browse files</p><input type="file" id="fileInput" accept="image/*" style="display:none;"><button class="btn btn-success btn-lg" onclick="document.getElementById('fileInput').click()"><i class="fas fa-folder-open me-2"></i>Choose Image</button></div>
+			<div class="card mt-4" id="options" style="display:none;"><div class="card-header"><h5 class="mb-0"><i class="fas fa-cogs me-2"></i>Upscale Settings</h5></div><div class="card-body"><div class="row"><div class="col-md-6"><label class="form-label">Scale</label><select id="scaleSelect" class="form-select"><option value="2">2x</option><option value="4">4x</option></select></div><div class="col-md-6"><label class="form-label">Resampling</label><select id="samplingSelect" class="form-select"><option value="high">High Quality</option><option value="nearest">Pixelate (Nearest-Neighbor)</option></select></div></div></div></div>
+			<div class="text-center mt-4" id="convertButton" style="display:none;"><button class="btn btn-success btn-lg" id="convertBtn"><i class="fas fa-magic me-2"></i>Upscale</button></div>
+			<div id="results" style="display:none;"></div>
+		</div></div>
+	</div></div>
+	<div id="footer-placeholder"></div>
+	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+	<script src="script.js"></script>
+	<script src="tools/image-upscale.js"></script>
+</body>
+</html>
+

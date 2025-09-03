@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Base64 Image Converter - Free Online Base64 Encoder/Decoder</title>
+    <meta name="description" content="Convert images to Base64 string format online for free. Encode and decode Base64 images for web development. No registration required.">
+    <meta name="keywords" content="base64 converter, base64 encoder, base64 decoder, image to base64, base64 to image">
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+    
+    <!-- Google AdSense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4245075848881391" crossorigin="anonymous"></script>
+</head>
+<body>
+    <!-- Header will be loaded here -->
+    <div id="header-placeholder"></div>
+
+    <!-- Tool Container -->
+    <div class="tool-container">
+        <div class="container">
+            <!-- Tool Header -->
+            <div class="tool-header">
+                <h1><i class="fas fa-code text-secondary me-3"></i>Base64 Image Converter</h1>
+                <p>Convert images to Base64 string format for web development. Encode images for inline use in HTML, CSS, or JavaScript.</p>
+            </div>
+
+            <!-- Ad Section - Top -->
+            <div class="ad-section py-3 mb-4">
+                <div class="row justify-content-center">
+                    <div class="col-12 text-center">
+                        <ins class="adsbygoogle"
+                             style="display:block"
+                             data-ad-client="ca-pub-4245075848881391"
+                             data-ad-slot="2600360257"
+                             data-ad-format="auto"
+                             data-full-width-responsive="true"></ins>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <!-- Upload Area -->
+                    <div class="upload-area" id="uploadArea">
+                        <div class="upload-icon">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                        </div>
+                        <h4>Drop your image here</h4>
+                        <p class="text-muted">or click to browse files</p>
+                        <input type="file" id="fileInput" accept="image/*" style="display: none;">
+                        <button class="btn btn-secondary btn-lg" onclick="document.getElementById('fileInput').click()">
+                            <i class="fas fa-folder-open me-2"></i>Choose Image
+                        </button>
+                        <p class="mt-3 text-muted small">
+                            <i class="fas fa-info-circle me-1"></i>
+                            Supports JPG, PNG, WebP, GIF files up to 10MB
+                        </p>
+                    </div>
+
+                    <!-- File Info -->
+                    <div id="fileInfo" class="file-info" style="display: none;">
+                        <div class="row align-items-center">
+                            <div class="col-md-8">
+                                <h6 class="mb-1" id="fileName"></h6>
+                                <small class="text-muted" id="fileSize"></small>
+                            </div>
+                            <div class="col-md-4 text-md-end">
+                                <button class="btn btn-outline-danger btn-sm" id="removeFile">
+                                    <i class="fas fa-times me-1"></i>Remove
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Base64 Output -->
+                    <div id="base64Output" style="display: none;">
+                        <div class="card mt-4">
+                            <div class="card-header d-flex justify-content-between align-items-center">
+                                <h5 class="mb-0"><i class="fas fa-code me-2"></i>Base64 String</h5>
+                                <div>
+                                    <button class="btn btn-outline-primary btn-sm me-2" id="copyBtn">
+                                        <i class="fas fa-copy me-1"></i>Copy
+                                    </button>
+                                    <button class="btn btn-outline-secondary btn-sm" id="downloadBtn">
+                                        <i class="fas fa-download me-1"></i>Download
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <textarea id="base64Text" class="form-control" rows="8" readonly placeholder="Base64 string will appear here..."></textarea>
+                                <div class="mt-3">
+                                    <small class="text-muted">
+                                        <i class="fas fa-info-circle me-1"></i>
+                                        String length: <span id="stringLength">0</span> characters
+                                    </small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Code Examples -->
+                        <div class="card mt-4">
+                            <div class="card-header">
+                                <h5 class="mb-0"><i class="fas fa-code me-2"></i>Usage Examples</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <h6>HTML</h6>
+                                        <pre class="bg-light p-3 rounded"><code id="htmlExample">&lt;img src="data:image/jpeg;base64,..." alt="Image"&gt;</code></pre>
+                                        <button class="btn btn-outline-primary btn-sm" onclick="copyExample('htmlExample')">
+                                            <i class="fas fa-copy me-1"></i>Copy HTML
+                                        </button>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <h6>CSS</h6>
+                                        <pre class="bg-light p-3 rounded"><code id="cssExample">background-image: url('data:image/jpeg;base64,...');</code></pre>
+                                        <button class="btn btn-outline-primary btn-sm" onclick="copyExample('cssExample')">
+                                            <i class="fas fa-copy me-1"></i>Copy CSS
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="row mt-3">
+                                    <div class="col-md-6">
+                                        <h6>JavaScript</h6>
+                                        <pre class="bg-light p-3 rounded"><code id="jsExample">const imageData = 'data:image/jpeg;base64,...';</code></pre>
+                                        <button class="btn btn-outline-primary btn-sm" onclick="copyExample('jsExample')">
+                                            <i class="fas fa-copy me-1"></i>Copy JS
+                                        </button>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <h6>Data URL</h6>
+                                        <pre class="bg-light p-3 rounded"><code id="dataUrlExample">data:image/jpeg;base64,...</code></pre>
+                                        <button class="btn btn-outline-primary btn-sm" onclick="copyExample('dataUrlExample')">
+                                            <i class="fas fa-copy me-1"></i>Copy Data URL
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Image Preview -->
+                        <div class="card mt-4">
+                            <div class="card-header">
+                                <h5 class="mb-0"><i class="fas fa-eye me-2"></i>Image Preview</h5>
+                            </div>
+                            <div class="card-body text-center">
+                                <img id="previewImage" class="img-fluid border rounded" alt="Preview" style="max-height: 400px;">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ad Section - Middle -->
+            <div class="ad-section py-3 my-4">
+                <div class="row justify-content-center">
+                    <div class="col-12 text-center">
+                        <ins class="adsbygoogle"
+                             style="display:block"
+                             data-ad-client="ca-pub-4245075848881391"
+                             data-ad-slot="2600360257"
+                             data-ad-format="auto"
+                             data-full-width-responsive="true"></ins>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Features Section -->
+            <div class="row mt-5">
+                <div class="col-12">
+                    <h3 class="text-center mb-4">Why Use Base64 Images?</h3>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="text-center">
+                        <div class="feature-icon mb-3">
+                            <i class="fas fa-globe fa-3x text-secondary"></i>
+                        </div>
+                        <h5>Web Development</h5>
+                        <p class="text-muted">Embed images directly in HTML, CSS, or JavaScript without separate file requests.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="text-center">
+                        <div class="feature-icon mb-3">
+                            <i class="fas fa-rocket fa-3x text-primary"></i>
+                        </div>
+                        <h5>Performance</h5>
+                        <p class="text-muted">Reduce HTTP requests by embedding small images directly in your code.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="text-center">
+                        <div class="feature-icon mb-3">
+                            <i class="fas fa-shield-alt fa-3x text-success"></i>
+                        </div>
+                        <h5>Self-Contained</h5>
+                        <p class="text-muted">Create self-contained HTML files that include all images without external dependencies.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Use Cases -->
+            <div class="row mt-5">
+                <div class="col-12">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="mb-0"><i class="fas fa-lightbulb me-2"></i>Common Use Cases</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <h6><i class="fas fa-code me-2"></i>Web Development</h6>
+                                    <ul class="text-muted">
+                                        <li>Embed small icons and logos</li>
+                                        <li>Create self-contained HTML emails</li>
+                                        <li>Reduce server requests for small images</li>
+                                        <li>Offline web applications</li>
+                                    </ul>
+                                </div>
+                                <div class="col-md-6">
+                                    <h6><i class="fas fa-mobile-alt me-2"></i>Mobile Apps</h6>
+                                    <ul class="text-muted">
+                                        <li>Hybrid app development</li>
+                                        <li>React Native image assets</li>
+                                        <li>Progressive Web Apps (PWA)</li>
+                                        <li>Offline functionality</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer will be loaded here -->
+    <div id="footer-placeholder"></div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="script.js"></script>
+    <!-- Tool-specific JS -->
+    <script src="tools/base64-converter.js"></script>
+    
+    <!-- Initialize AdSense -->
+    <script>
+        (adsbygoogle = window.adsbygoogle || []).push({});
+    </script>
+</body>
+</html>
